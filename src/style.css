@@ -1,0 +1,13 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilos padrão */
+html {
+  background-color: #010409;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
