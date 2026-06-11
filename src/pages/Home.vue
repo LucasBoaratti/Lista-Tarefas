@@ -1,5 +1,8 @@
 <script setup lang="js">
     import { ref } from 'vue';
+    import { useRouter } from 'vue-router';
+
+    const router = useRouter();
 
     // Buscando os dados no localstorage
     const tarefas = ref(JSON.parse(localStorage.getItem("tarefas") || "[]"));
@@ -13,6 +16,19 @@
         const ano = String(data.getFullYear());
 
         return `${dia}/${mes}/${ano}`;
+    }
+
+    function editarTarefa() {
+        localStorage.setItem("id", tarefas.id);
+        localStorage.setItem("nome", tarefas.nome);
+        localStorage.setItem("descricao", tarefas.descricao);
+        localStorage.setItem("responsavel", tarefas.responsavel);
+        localStorage.setItem("dataCriacao", tarefas.dataCriacao);
+        localStorage.setItem("dataEntrega", tarefas.dataEntrega);
+
+        const id = localStorage.getItem("id");
+
+        router.push(`/editarTarefas/${id}`);
     }
 </script>
 
@@ -30,7 +46,7 @@
             <p class="dataEntrega">Data de entrega: {{ formatarData(tarefa.dataEntrega) }}</p>
 
             <div class="botoes">
-                <router-link><button type="button" class="botaoEditar">Editar</button></router-link>
+                <router-link><button type="button" class="botaoEditar" @click="editarTarefa()">Editar</button></router-link>
                 <router-link><button type="button" class="botaoDeletar">Deletar</button></router-link>
             </div>
         </div>

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "./pages/Home.vue";
-import CriarTarefa from "./components/CriarTarefa.vue";
+import CriarTarefa from "./pages/CriarTarefa.vue";
+import EditarTarefa from "./pages/EditarTarefa.vue";
 
 // Rotas do site
 const rotas = [
@@ -11,6 +12,10 @@ const rotas = [
     {
         path: "/criarTarefa",
         component: CriarTarefa,
+    },
+    {
+        path: "/editarTarefa/:id",
+        component: EditarTarefa,
     },
 ];
 
