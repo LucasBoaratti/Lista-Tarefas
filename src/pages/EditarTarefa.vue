@@ -38,8 +38,6 @@
             .min(dataHoje, "A data de entrega não pode ser no passado."),
     }).refine((data) => data.dataEntrega > data.dataCriacao, {
         message: "A data de entrega deve ser posterior à data de criação.",
-    }).refine((data) => data.dataCriacao > data.dataEntrega, {
-        message: "A data de entrega não pode ser anterior a data de criação.",
     });
 
     // Função de validação de dados
@@ -84,35 +82,40 @@
         }
 
         const tarefas = JSON.parse(localStorage.getItem("tarefas") || "[]");
+        const id = localStorage.getItem("id");
 
-        tarefas.push({
-            nome: nome.value,
-            descricao: descricao.value,
-            responsavel: responsavel.value,
-            dataCriacao: dataCriacao.value,
-            dataEntrega: dataEntrega.value,
-        });
+        const index = tarefas.findIndex(t => String(t.id) === String(id));
+        if (index !== -1) {
+            tarefas[index] = {
+                id: tarefas[index].id,
+                nome: nome.value,
+                descricao: descricao.value,
+                responsavel: responsavel.value,
+                dataCriacao: dataCriacao.value,
+                dataEntrega: dataEntrega.value,
+            };
+        }
 
         localStorage.setItem("tarefas", JSON.stringify(tarefas));
-        alert("Tarefa criada com sucesso!");
+        alert("Tarefa editada com sucesso!");
 
         router.push("/");
     }
 
     // Renderizando as informações da tarefa a ser editada
     onMounted(() => {
-        localStorage.getItem("nome") || "";
-        localStorage.getItem("descricao") || "";
-        localStorage.getItem("responsavel") || "";
-        localStorage.getItem("dataCriacao") || "";
-        localStorage.getItem("dataEntrega") || "";
+        nome.value = localStorage.getItem("nome") || "";
+        descricao.value = localStorage.getItem("descricao") || "";
+        responsavel.value = localStorage.getItem("responsavel") || "";
+        dataCriacao.value = localStorage.getItem("dataCriacao") || "";
+        dataEntrega.value = localStorage.getItem("dataEntrega") || "";
     });
 </script>
 
 <template>
     <section class="container-formulario">
         <form method="post" class="formulario">
-            <h1 class="titulo-tarefa">Criar tarefa</h1>
+            <h1 class="titulo-tarefa">Editar tarefa</h1>
 
             <label for="nome" class="label">Nome da tarefa:</label>
             <input type="text" name="nome" id="nome" class="input" v-model="nome" placeholder="Nome da tarefa...">
@@ -136,8 +139,84 @@
 
             <div class="botoes">
                 <router-link to="/"><button type="button" class="botao">Voltar</button></router-link>
-                <button type="button" class="botao" @click="editarTarefa()">Criar</button>
+                <button type="button" class="botao" @click="editarTarefa()">Editar</button>
             </div>
         </form>
     </section>
 </template>
+
+<style lang="css" scoped>
+    .container-formulario {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 2rem 0;
+    }
+
+    .formulario {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #00bfff;
+        padding: 1.5rem;
+        border: none;
+        border-radius: 25px;
+        color: #000;
+        width: 31rem;
+    }
+
+    .titulo-tarefa {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .label {
+        font-size: 1.2rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .input {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        border: none;
+        padding: 5px;
+        font-size: 1rem;
+        border-radius: 10px;
+    }
+
+    #descricao {
+        resize: vertical;
+    }
+
+    .erro {
+        color: #000;
+        font-size: 0.9rem;
+        font: bolder;
+        margin-bottom: 0.5rem;
+    }
+
+    .botoes {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 1rem;
+        gap: 3rem;
+    }
+
+    .botao {
+        width: 4rem;
+        padding: 7px;
+        border: none;
+        border-radius: 15px;
+        background-color: #172AC5;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .botao:active {
+        background-color: #fff;
+        transition-duration: 0.3s;
+        color: #000;
+    }
+</style>

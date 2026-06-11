@@ -36,8 +36,6 @@
             .min(dataHoje, "A data de entrega não pode ser no passado."),
     }).refine((data) => data.dataEntrega > data.dataCriacao, {
         message: "A data de entrega deve ser posterior à data de criação.",
-    }).refine((data) => data.dataCriacao > data.dataEntrega, {
-        message: "A data de entrega não pode ser anterior a data de criação.",
     });
 
     // Função de validação de dados
@@ -84,6 +82,7 @@
         const tarefas = JSON.parse(localStorage.getItem("tarefas") || "[]");
 
         tarefas.push({
+            id: Date.now(),
             nome: nome.value,
             descricao: descricao.value,
             responsavel: responsavel.value,

@@ -18,17 +18,34 @@
         return `${dia}/${mes}/${ano}`;
     }
 
-    function editarTarefa() {
-        localStorage.setItem("id", tarefas.id);
-        localStorage.setItem("nome", tarefas.nome);
-        localStorage.setItem("descricao", tarefas.descricao);
-        localStorage.setItem("responsavel", tarefas.responsavel);
-        localStorage.setItem("dataCriacao", tarefas.dataCriacao);
-        localStorage.setItem("dataEntrega", tarefas.dataEntrega);
+    // Função de editar tarefas
+    function editarTarefa(tarefa) {
+        localStorage.setItem("id", tarefa.id);
+        localStorage.setItem("nome", tarefa.nome);
+        localStorage.setItem("descricao", tarefa.descricao);
+        localStorage.setItem("responsavel", tarefa.responsavel);
+        localStorage.setItem("dataCriacao", tarefa.dataCriacao);
+        localStorage.setItem("dataEntrega", tarefa.dataEntrega);
 
-        const id = localStorage.getItem("id");
+        router.push(`/editarTarefa/${tarefa.id}`);
+    }
 
-        router.push(`/editarTarefas/${id}`);
+    // Função de deletar tarefas
+    function deletarTarefa(id) {
+        if (!confirm("Você tem certeza que deseja deletar essa tarefa?")) {
+            return;
+        }
+
+        tarefas.value = tarefas.value.filter(tarefa => tarefa.id !== id);
+        localStorage.setItem("tarefas", JSON.stringify(tarefas.value));
+        localStorage.removeItem("id");
+        localStorage.removeItem("nome");
+        localStorage.removeItem("descricao");
+        localStorage.removeItem("responsavel");
+        localStorage.removeItem("dataCriacao");
+        localStorage.removeItem("dataEntrega");
+        
+        alert("Tarefa deletada com sucesso!");
     }
 </script>
 
@@ -46,8 +63,8 @@
             <p class="dataEntrega">Data de entrega: {{ formatarData(tarefa.dataEntrega) }}</p>
 
             <div class="botoes">
-                <router-link><button type="button" class="botaoEditar" @click="editarTarefa()">Editar</button></router-link>
-                <router-link><button type="button" class="botaoDeletar">Deletar</button></router-link>
+                <button type="button" class="botaoEditar" @click="editarTarefa(tarefa)">Editar</button>
+                <button type="button" class="botaoDeletar" @click="deletarTarefa(tarefa.id)">Deletar</button>
             </div>
         </div>
     </section>
